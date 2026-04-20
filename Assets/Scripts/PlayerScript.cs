@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerScript : MonoBehaviour
 {
     //Mouse Controls ------------------------
-    public Transform cam;// Reference to camera to control it
+    public Camera cam;// Reference to camera to control it
     public float mouseSensitivity;
     private float xRotation = 0f;
     private float yRotation = 0f;
@@ -15,6 +15,8 @@ public class PlayerScript : MonoBehaviour
     public float moveVelocity;
     private int prevVerticalInput;
     private int prevHorizontalInput;
+    public float slideForce;
+    private bool sliding = false;
     private Rigidbody rb; // To move player
     public Transform bottom;
     //Jump
@@ -38,6 +40,12 @@ public class PlayerScript : MonoBehaviour
         {
             Jump();
         }
+        //cam.fieldOfView = 120f;
+    }
+    void Slide()
+    {
+        sliding = true;
+        rb.AddForce(transform.forward * slideForce * Time.deltaTime, ForceMode.Impulse);
     }
     void Jump()
     {
@@ -63,7 +71,7 @@ public class PlayerScript : MonoBehaviour
         xRotation -= mouseY * mouseSensitivity;
         yRotation += mouseX * mouseSensitivity;
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
-        cam.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+        cam.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
         transform.rotation = Quaternion.Euler(0f, yRotation, 0f);
     }
     void MoveAround()
@@ -73,9 +81,29 @@ public class PlayerScript : MonoBehaviour
         if (verticalInput == 1 || horizontalInput == 1 || verticalInput != prevVerticalInput || horizontalInput != prevHorizontalInput)
         {
             //Debug.Log("Vertical input changed from " + prevVerticalInput + " to " + verticalInput);
-            rb.linearVelocity = (transform.forward * verticalInput + transform.right * horizontalInput).normalized * moveVelocity + transform.up * rb.linearVelocity.y;
-            prevHorizontalInput = horizontalInput;
-            prevVerticalInput = verticalInput;
+            if (!sliding)
+            {
+                rb.linearVelocity = (transform.forward * verticalInput + transform.right * horizontalInput).normalized * moveVelocity + transform.up * rb.linearVelocity.y;
+                prevHorizontalInput = horizontalInput;
+                prevVerticalInput = verticalInput;
+            }
+            else if (sliding)
+            {
+                if (verticalInput > 0)
+                {
+                    Slide();
+                }
+                else
+                {
+                    sliding = false;
+                    cam.fieldOfView = 60f;
+                }
+            }
+            if (Input.GetKeyDown(KeyCode.LeftShift))
+            {
+                sliding = true;
+                cam.fieldOfView = 80f;
+            }
         }
     }
 }
