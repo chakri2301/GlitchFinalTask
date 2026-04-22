@@ -40,7 +40,6 @@ public class PlayerScript : MonoBehaviour
         {
             Jump();
         }
-        //cam.fieldOfView = 120f;
     }
     void Slide()
     {
