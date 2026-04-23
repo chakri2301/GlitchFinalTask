@@ -8,8 +8,9 @@ public class GunController : MonoBehaviour
     public AttachedGunScript[] gunArray;
     public Text ammoDisplay;
     private int currIdx = 0;
+    public LayerMask ignoreGun;
     private bool canShoot = true;
-    private bool recoiling = false;
+    //private bool recoiling = false;
     void Start()
     {
         gun = gunArray[currIdx].gScript;
@@ -31,10 +32,18 @@ public class GunController : MonoBehaviour
                 ChangeAmmo(gun.maxAmmo);
             }
         }
-        // if (Input.GetKeyDown(KeyCode.Alpha1))
-        // {
-
-        // }
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            SwitchGun(0);
+        }
+        else if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            SwitchGun(1);
+        }
+        else if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            SwitchGun(2);
+        }
     }
     void ReloadComplete()
     {
@@ -43,7 +52,7 @@ public class GunController : MonoBehaviour
     void Shoot()
     {
         RaycastHit hit;
-        if (Physics.Raycast(cam.position, cam.forward, out hit, gun.range))
+        if (Physics.Raycast(cam.position, cam.forward, out hit, gun.range, ~ignoreGun))
         {
             if (hit.collider.CompareTag("Player"))
             {
@@ -53,24 +62,32 @@ public class GunController : MonoBehaviour
             if (rb2 != null)
             {
                 ChangeAmmo(-1);
+                gunArray[currIdx].anim.SetTrigger("Recoil");
                 rb2.AddForceAtPosition(cam.forward * gun.damage, hit.point, ForceMode.Impulse);
             }
-            HealthScript hb = hit.collider.GetComponent<HealthScript>();
-            if (hb != null)
+            else
             {
-                ChangeAmmo(-1);
-                hb.TakeDamage(gun.damage);
+                HealthScript hb = hit.collider.GetComponent<HealthScript>();
+                if (hb != null)
+                {
+                    ChangeAmmo(-1);
+                    gunArray[currIdx].anim.SetTrigger("Recoil");
+                    hb.TakeDamage(gun.damage);
+                }
             }
         }
     }
     void SwitchGun(int index)
     {
+        if (!canShoot) return;
         if (index > gunArray.Length)
         {
             Debug.Log("Invalid Gun Index");
             return;
         }
+        gunArray[currIdx].gameObject.SetActive(false);
         currIdx = index;
+        gunArray[currIdx].gameObject.SetActive(true);
         gun = gunArray[currIdx].gScript;
     }
     void ChangeAmmo(int diff)

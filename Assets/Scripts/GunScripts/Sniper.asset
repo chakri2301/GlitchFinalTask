@@ -15,6 +15,6 @@ MonoBehaviour:
   damage: 10
   range: 3000
   reloadDelay: 4
-  recoilDelay: 0.1
+  recoilDelay: 0.4
   maxAmmo: 10
   isAutomatic: 0
