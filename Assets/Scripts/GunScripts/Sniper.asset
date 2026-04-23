@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GunScript
   damage: 10
   range: 3000
-  reloadDelay: 4
+  reloadDelay: 3
   recoilDelay: 0.4
   maxAmmo: 10
   isAutomatic: 0

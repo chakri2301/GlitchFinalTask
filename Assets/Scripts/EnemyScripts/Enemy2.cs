@@ -1,5 +1,5 @@
 using System.Collections;
-using Unity.VisualScripting;
+
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -17,7 +17,7 @@ public class Enemy2 : MonoBehaviour
     public float blinkInterval;
     void Start()
     {
-
+        enemyMat.color = normalColor;
     }
 
     // Update is called once per frame
@@ -63,6 +63,7 @@ public class Enemy2 : MonoBehaviour
             }
         }
         hbPlayer.TakeDamage(40);
+        enemyMat.color = normalColor;
         Destroy(gameObject);
         yield break;
     }

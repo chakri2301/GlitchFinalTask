@@ -10,10 +10,10 @@ public class GunController : MonoBehaviour
     private int currIdx = 0;
     public LayerMask ignoreGun;
     private bool canShoot = true;
-    //private bool recoiling = false;
     void Start()
     {
         gun = gunArray[currIdx].gScript;
+        ammoDisplay.text = gunArray[currIdx].currAmmo.ToString();
     }
 
     // Update is called once per frame
@@ -21,15 +21,20 @@ public class GunController : MonoBehaviour
     {
         if (Input.GetButtonDown("Fire1") || (Input.GetButton("Fire1") && gun.isAutomatic))
         {
-            if (canShoot && gunArray[currIdx].currAmmo > 0)
+            if (canShoot)
             {
-                Shoot();
-                canShoot = false;
-                Invoke(nameof(ReloadComplete), gun.recoilDelay);
-            }
-            else if (gunArray[currIdx].currAmmo <= 0)
-            {
-                ChangeAmmo(gun.maxAmmo);
+                if (gunArray[currIdx].currAmmo > 0)
+                {
+                    Shoot();
+                    canShoot = false;
+                    Invoke(nameof(RecoilComplete), gun.recoilDelay);
+                }
+                else if (gunArray[currIdx].currAmmo <= 0)
+                {
+                    canShoot = false;
+                    gunArray[currIdx].anim.SetTrigger("Reload");
+                    Invoke(nameof(ReloadComplete), gun.reloadDelay);
+                }
             }
         }
         if (Input.GetKeyDown(KeyCode.Alpha1))
@@ -45,9 +50,14 @@ public class GunController : MonoBehaviour
             SwitchGun(2);
         }
     }
+    void RecoilComplete()
+    {
+        canShoot = true;
+    }
     void ReloadComplete()
     {
         canShoot = true;
+        ChangeAmmo(gun.maxAmmo);
     }
     void Shoot()
     {
@@ -93,6 +103,10 @@ public class GunController : MonoBehaviour
     void ChangeAmmo(int diff)
     {
         gunArray[currIdx].currAmmo += diff;
+        if (gunArray[currIdx].currAmmo == 0)
+        {
+            ammoDisplay.text = "Click to reload";
+        }
         ammoDisplay.text = gunArray[currIdx].currAmmo.ToString();
     }
 }

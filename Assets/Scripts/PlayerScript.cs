@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerScript : MonoBehaviour
 {
@@ -15,6 +15,7 @@ public class PlayerScript : MonoBehaviour
     public float moveVelocity;
     private int prevVerticalInput;
     private int prevHorizontalInput;
+    //Slide
     public float slideForce;
     private bool sliding = false;
     private Rigidbody rb; // To move player
@@ -25,7 +26,11 @@ public class PlayerScript : MonoBehaviour
     private bool doubledJumped = false;
     public LayerMask Ground;
     //--------------------------
-
+    public bool isGrapple = false;
+    //Collectible 
+    private int coinsCollected;
+    private int starsCollected;
+    public Text progressDisplay;
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -65,13 +70,17 @@ public class PlayerScript : MonoBehaviour
     }
     void LookAround()
     {
-        float mouseX = Input.GetAxis("Mouse X");
         float mouseY = Input.GetAxis("Mouse Y");
+        float mouseX = Input.GetAxis("Mouse X");
+        if (!sliding)
+        {
+            yRotation += mouseX * mouseSensitivity;
+        }
         xRotation -= mouseY * mouseSensitivity;
-        yRotation += mouseX * mouseSensitivity;
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
         cam.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
         transform.rotation = Quaternion.Euler(0f, yRotation, 0f);
+
     }
     void MoveAround()
     {
@@ -80,7 +89,7 @@ public class PlayerScript : MonoBehaviour
         if (verticalInput == 1 || horizontalInput == 1 || verticalInput != prevVerticalInput || horizontalInput != prevHorizontalInput)
         {
             //Debug.Log("Vertical input changed from " + prevVerticalInput + " to " + verticalInput);
-            if (!sliding)
+            if (!sliding && !isGrapple)
             {
                 rb.linearVelocity = (transform.forward * verticalInput + transform.right * horizontalInput).normalized * moveVelocity + transform.up * rb.linearVelocity.y;
                 prevHorizontalInput = horizontalInput;
@@ -104,5 +113,28 @@ public class PlayerScript : MonoBehaviour
                 cam.fieldOfView = 80f;
             }
         }
+    }
+    void OnTriggerEnter(Collider collider)
+    {
+        if (collider.CompareTag("Coin"))
+        {
+            UpdateDisplay(1);
+        }
+        else if (collider.CompareTag("Star"))
+        {
+            UpdateDisplay(0);
+        }
+    }
+    void UpdateDisplay(int obj)
+    {
+        if (obj == 1)
+        {
+            coinsCollected++;
+        }
+        else if (obj == 0)
+        {
+            starsCollected++;
+        }
+        progressDisplay.text = "Coins:" + coinsCollected + "\nStars:" + starsCollected;
     }
 }

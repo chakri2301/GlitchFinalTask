@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameManagerScript : MonoBehaviour
 {
@@ -11,5 +13,4 @@ public class GameManagerScript : MonoBehaviour
             DontDestroyOnLoad(Instance);
         }
     }
-
 }

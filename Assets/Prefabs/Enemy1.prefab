@@ -192,7 +192,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy1
   agent: {fileID: 8998539230354798232}
   swordAnim: {fileID: 5842177313599810953}
-  player: {fileID: 8231668237185999693}
+  player: {fileID: 0}
 --- !u!114 &2347197490078800658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,7 +205,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4c6cf093962f9cd08666bca76e1892c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthScript
-  maxHealth: 20
+  maxHealth: 50
   healthBar: {fileID: 8450172932137474809}
   respawn: {fileID: 0}
 --- !u!95 &5842177313599810953

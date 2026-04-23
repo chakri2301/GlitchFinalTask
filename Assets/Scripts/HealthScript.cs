@@ -23,10 +23,11 @@ public class HealthScript : MonoBehaviour
             healthBar.value = currHealth / maxHealth;
         }
     }
-    void Die()
+    public void Die()
     {
         if (respawn != null)
         {
+            currHealth = maxHealth;
             transform.position = respawn.position;
         }
         else

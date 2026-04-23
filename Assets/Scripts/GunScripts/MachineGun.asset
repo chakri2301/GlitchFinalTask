@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21c3e50948c59952c968dbeb09aed9af, type: 3}
   m_Name: MachineGun
   m_EditorClassIdentifier: Assembly-CSharp::GunScript
-  damage: 5
-  range: 20
+  damage: 2
+  range: 10
   reloadDelay: 4
   recoilDelay: 0.1
   maxAmmo: 50
