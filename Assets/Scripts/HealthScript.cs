@@ -7,6 +7,7 @@ public class HealthScript : MonoBehaviour
     public float maxHealth;
     public Slider healthBar;
     public Transform respawn;
+    public Rigidbody rb;
     void Start()
     {
         currHealth = maxHealth;
@@ -29,6 +30,7 @@ public class HealthScript : MonoBehaviour
         {
             currHealth = maxHealth;
             transform.position = respawn.position;
+            rb.linearVelocity = Vector3.zero;
         }
         else
         {

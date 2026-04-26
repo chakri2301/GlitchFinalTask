@@ -2,19 +2,24 @@ using System.Collections;
 
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Rendering;
 
 public class Enemy2 : MonoBehaviour
 {
+    //refernces
     public NavMeshAgent agent;
     public Transform player;
     public HealthScript hbPlayer;
     public float maxTimer;
+    //Color blink on near
     private bool blinking = false;
     public Material enemyMat;
     public Color normalColor;
     public Color blinkColor;
     private bool isNormalColor = true;
     public float blinkInterval;
+    //imp Variables
+    public float startDistance;
     void Start()
     {
         enemyMat.color = normalColor;
@@ -23,18 +28,22 @@ public class Enemy2 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (blinking)
+        if (Vector3.Distance(player.position, transform.position) < startDistance)
         {
-            return;
-        }
-        if (Vector3.Distance(transform.position, player.position) > agent.stoppingDistance)
-        {
-            agent.SetDestination(player.position);
-        }
-        else
-        {
-            blinking = true;
-            StartCoroutine(StartBlink());
+            if (blinking)
+            {
+                return;
+            }
+            if (Vector3.Distance(transform.position, player.position) > agent.stoppingDistance)
+            {
+                transform.LookAt(player.position);
+                agent.SetDestination(player.position);
+            }
+            else
+            {
+                blinking = true;
+                StartCoroutine(StartBlink());
+            }
         }
     }
     IEnumerator StartBlink()

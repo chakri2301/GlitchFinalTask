@@ -1,10 +1,11 @@
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-
 public class GameManagerScript : MonoBehaviour
 {
     public static GameManagerScript Instance;
+    public static float mouseSensitivity = 10f;
+    public Slider mouseSlider;
     void Awake()
     {
         if (Instance == null)
@@ -12,5 +13,21 @@ public class GameManagerScript : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(Instance);
         }
+    }
+    public void StartLevel(int id)
+    {
+        if (mouseSlider != null)
+        {
+            mouseSensitivity = mouseSlider.value;
+        }
+        SceneManager.LoadScene(id);
+    }
+    public void Restart()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    public void QuitGame()
+    {
+        Application.Quit();
     }
 }

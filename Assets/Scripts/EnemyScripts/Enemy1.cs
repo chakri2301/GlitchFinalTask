@@ -6,21 +6,23 @@ public class Enemy1 : MonoBehaviour
     public NavMeshAgent agent;
     public Animator swordAnim;
     public Transform player;
-    void Start()
-    {
-    }
+    public float startDistance;
 
     // Update is called once per frame
     void Update()
     {
-        agent.SetDestination(player.position);
-        if (swordAnim.GetBool("shouldSwing") == false && Vector3.Distance(player.position, transform.position) < agent.stoppingDistance)
+        if (Vector3.Distance(player.position, transform.position) < startDistance)
         {
-            swordAnim.SetBool("shouldSwing", true);
-        }
-        else if (swordAnim.GetBool("shouldSwing") == true && Vector3.Distance(player.position, transform.position) >= agent.stoppingDistance)
-        {
-            swordAnim.SetBool("shouldSwing", false);
+            agent.SetDestination(player.position);
+            transform.LookAt(player.position);
+            if (swordAnim.GetBool("shouldSwing") == false && Vector3.Distance(player.position, transform.position) < agent.stoppingDistance)
+            {
+                swordAnim.SetBool("shouldSwing", true);
+            }
+            else if (swordAnim.GetBool("shouldSwing") == true && Vector3.Distance(player.position, transform.position) >= agent.stoppingDistance)
+            {
+                swordAnim.SetBool("shouldSwing", false);
+            }
         }
     }
 }

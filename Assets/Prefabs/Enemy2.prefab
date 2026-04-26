@@ -606,11 +606,12 @@ MonoBehaviour:
   agent: {fileID: 1393306275122504016}
   player: {fileID: 0}
   hbPlayer: {fileID: 0}
-  maxTimer: 1
+  maxTimer: 2
   enemyMat: {fileID: 2100000, guid: 84d0b5b9390f9a67985f664c9dadcac6, type: 2}
   normalColor: {r: 1, g: 0, b: 0, a: 0}
   blinkColor: {r: 1, g: 1, b: 1, a: 0}
   blinkInterval: 0.3
+  startDistance: 30
 --- !u!114 &483594495614228038
 MonoBehaviour:
   m_ObjectHideFlags: 0
