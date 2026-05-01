@@ -1,3 +1,4 @@
+using UnityEditor.Playables;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -31,6 +32,12 @@ public class PlayerScript : MonoBehaviour
     private int coinsCollected;
     private int starsCollected;
     public Text progressDisplay;
+    //utility
+    public GameObject[] utility;
+    private int utilityIndex = 0;
+    //audio
+    public AudioSource audioSource;
+    public AudioClip slideAudio;
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -46,9 +53,24 @@ public class PlayerScript : MonoBehaviour
         {
             Jump();
         }
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            SwitchUtility();
+        }
+    }
+    void SwitchUtility()
+    {
+        utility[utilityIndex].SetActive(false);
+        utilityIndex += 1;
+        if (utilityIndex >= utility.Length)
+        {
+            utilityIndex = 0;
+        }
+        utility[utilityIndex].SetActive(true);
     }
     void Slide()
     {
+        audioSource.PlayOneShot(slideAudio);
         sliding = true;
         rb.AddForce(transform.forward * slideForce * Time.deltaTime, ForceMode.Impulse);
     }
@@ -90,7 +112,7 @@ public class PlayerScript : MonoBehaviour
         if (verticalInput == 1 || horizontalInput == 1 || verticalInput != prevVerticalInput || horizontalInput != prevHorizontalInput)
         {
             //Debug.Log("Vertical input changed from " + prevVerticalInput + " to " + verticalInput);
-            if (!sliding && !isGrapple)
+            if (!sliding)
             {
                 rb.linearVelocity = (transform.forward * verticalInput + transform.right * horizontalInput).normalized * moveVelocity + transform.up * rb.linearVelocity.y;
                 prevHorizontalInput = horizontalInput;
@@ -137,5 +159,7 @@ public class PlayerScript : MonoBehaviour
             starsCollected++;
         }
         progressDisplay.text = "Coins:" + coinsCollected + "\nStars:" + starsCollected;
+        GameManagerScript.Instance.coinsCollected = coinsCollected;
+        GameManagerScript.Instance.starsCollcted = starsCollected;
     }
 }

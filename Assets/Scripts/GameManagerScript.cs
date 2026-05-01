@@ -5,6 +5,8 @@ public class GameManagerScript : MonoBehaviour
 {
     public static GameManagerScript Instance;
     public static float mouseSensitivity = 10f;
+    public int starsCollcted = 0;
+    public int coinsCollected = 0;
     public Slider mouseSlider;
     void Awake()
     {

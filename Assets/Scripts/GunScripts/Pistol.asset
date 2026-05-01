@@ -18,3 +18,4 @@ MonoBehaviour:
   recoilDelay: 1
   maxAmmo: 10
   isAutomatic: 0
+  shootAudio: {fileID: 8300000, guid: a764377339b869e459f5e53fb9258f73, type: 3}

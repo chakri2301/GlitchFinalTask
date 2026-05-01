@@ -18,11 +18,11 @@ public class BulletScript : MonoBehaviour
     }
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        HealthScript hb = other.GetComponent<HealthScript>();
+        if (hb != null)
         {
-            HealthScript hb = other.GetComponent<HealthScript>();
             hb.TakeDamage(damage);
-            Die();
         }
+        Die();
     }
 }

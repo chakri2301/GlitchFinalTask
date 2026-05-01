@@ -10,4 +10,5 @@ public class GunScript : ScriptableObject
     public float recoilDelay;
     public int maxAmmo;
     public bool isAutomatic;
+    public AudioClip shootAudio;
 }

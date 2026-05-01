@@ -28,7 +28,7 @@ public class HealthScript : MonoBehaviour
     {
         if (respawn != null)
         {
-            currHealth = maxHealth;
+            TakeDamage(-maxHealth);
             transform.position = respawn.position;
             rb.linearVelocity = Vector3.zero;
         }

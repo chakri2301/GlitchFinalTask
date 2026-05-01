@@ -424,6 +424,8 @@ MonoBehaviour:
   bullet: {fileID: 3028681619633086782, guid: b1b5d75e210e8038b8762810bc073688, type: 3}
   shootPos: {fileID: 4325170743083527302}
   startDistance: 20
+  minShootInterval: 1
+  maxShootInterval: 2
 --- !u!114 &8857224050182045649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -439,6 +441,7 @@ MonoBehaviour:
   maxHealth: 100
   healthBar: {fileID: 5366276711870536928}
   respawn: {fileID: 0}
+  rb: {fileID: 0}
 --- !u!1 &5807768238553302712
 GameObject:
   m_ObjectHideFlags: 0

@@ -20,6 +20,9 @@ public class Enemy2 : MonoBehaviour
     public float blinkInterval;
     //imp Variables
     public float startDistance;
+    //Audio
+    public AudioClip explotionAudio;
+    public AudioSource audioSource;
     void Start()
     {
         enemyMat.color = normalColor;
@@ -71,6 +74,7 @@ public class Enemy2 : MonoBehaviour
                 yield break;
             }
         }
+        audioSource.PlayOneShot(explotionAudio);
         hbPlayer.TakeDamage(40);
         enemyMat.color = normalColor;
         Destroy(gameObject);

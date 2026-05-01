@@ -12,6 +12,9 @@ public class GrappleScript : MonoBehaviour
     public Transform cam;
     public LineRenderer lr;
     public LayerMask playerMask;
+    //audio
+    public AudioClip grappleAudio;
+    public AudioSource audioSource;
     void Start()
     {
         lr.enabled = false;
@@ -35,21 +38,29 @@ public class GrappleScript : MonoBehaviour
     void StartGrapple()
     {
         RaycastHit hit;
-        if (Physics.Raycast(cam.position, cam.forward, out hit, maxRange, ~playerMask))
+
+        if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit, maxRange))
         {
-            grapplePoint = hit.point;
+            print("came here ");
+            audioSource.PlayOneShot(grappleAudio);
             pm.isGrapple = true;
             lr.enabled = true;
-            joint.autoConfigureConnectedAnchor = false;
+            grapplePoint = hit.point;
             joint.connectedAnchor = grapplePoint;
+            joint.autoConfigureConnectedAnchor = false;
             joint.spring = stiffness;
         }
     }
     void StopGrapple()
     {
-        pm.isGrapple = false;
         lr.enabled = false;
         joint.spring = 0f;
+        pm.isGrapple = false;
+    }
+
+    void OnDisable()
+    {
+        StopGrapple();
     }
     void LateUpdate()
     {

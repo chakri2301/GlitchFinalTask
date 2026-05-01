@@ -10,6 +10,9 @@ public class GunController : MonoBehaviour
     private int currIdx = 0;
     public LayerMask ignoreGun;
     private bool canShoot = true;
+    //Audio
+    public AudioSource audioSource;
+    public AudioClip reloadAudio;
     void Start()
     {
         gun = gunArray[currIdx].gScript;
@@ -33,6 +36,7 @@ public class GunController : MonoBehaviour
                 {
                     canShoot = false;
                     gunArray[currIdx].anim.SetTrigger("Reload");
+                    audioSource.PlayOneShot(reloadAudio);
                     Invoke(nameof(ReloadComplete), gun.reloadDelay);
                 }
             }
@@ -73,6 +77,7 @@ public class GunController : MonoBehaviour
             {
                 ChangeAmmo(-1);
                 gunArray[currIdx].anim.SetTrigger("Recoil");
+                audioSource.PlayOneShot(gun.shootAudio);
                 rb2.AddForceAtPosition(cam.forward * gun.damage, hit.point, ForceMode.Impulse);
             }
             else
@@ -82,6 +87,7 @@ public class GunController : MonoBehaviour
                 {
                     ChangeAmmo(-1);
                     gunArray[currIdx].anim.SetTrigger("Recoil");
+                    audioSource.PlayOneShot(gun.shootAudio);
                     hb.TakeDamage(gun.damage);
                 }
             }
